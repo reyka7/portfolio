@@ -134,3 +134,101 @@ if(rrLinear && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced
   },{threshold:.15});
   rrObserver.observe(rrLinear);
 }
+
+/* Recommended projects and shared contact footer */
+(() => {
+  const main = document.querySelector('.case-main');
+  if (!main) return;
+
+  const projects = [
+    {
+      page: 'ang-chin-moh.html',
+      name: 'Ang Chin Moh',
+      location: 'Singapore',
+      image: 'duoora/cards.webp'
+    },
+    {
+      page: 'carousell.html',
+      name: 'Carousell',
+      location: 'Singapore',
+      image: 'rereach/field-testing.webp'
+    },
+    {
+      page: 'phonepe.html',
+      name: 'PhonePe',
+      location: 'India',
+      image: 'phonepe/colleagues.webp'
+    },
+    {
+      page: 'sustainability.html',
+      name: 'Sustainable innovation design',
+      location: 'Singapore',
+      image: 'circular/iridescent-cutlery.webp'
+    }
+  ];
+
+  const currentPage = window.location.pathname.split('/').pop();
+  const currentIndex = projects.findIndex(p => p.page === currentPage);
+
+  if (currentIndex === -1) return;
+
+  const nextProjects = [
+    projects[(currentIndex + 1) % projects.length],
+    projects[(currentIndex + 2) % projects.length]
+  ];
+
+  main.insertAdjacentHTML('beforeend', `
+    <section class="related-projects">
+      <h2>Explore more projects</h2>
+      <div class="related-grid">
+        ${nextProjects.map(p => `
+          <a class="project" href="${p.page}" aria-label="View ${p.name}">
+            <div class="work-cover">
+              <img
+                class="project-photo"
+                src="../images/projects/${p.image}"
+                alt="${p.name}"
+                loading="lazy"
+              >
+              <span class="project-location">${p.location}</span>
+              <span class="project-company">${p.name}</span>
+            </div>
+          </a>
+        `).join('')}
+      </div>
+    </section>
+  `);
+
+  main.insertAdjacentHTML('afterend', `
+    <footer class="contact-section" id="contact">
+      <div class="contact-inner">
+        <h2>Let's talk!</h2>
+        <div class="contact-links">
+          <a class="contact-icon-link linkedin-link"
+             href="https://www.linkedin.com/in/rekha-mathew7/"
+             aria-label="LinkedIn"
+             title="LinkedIn"
+             target="_blank"
+             rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <rect x="2" y="2" width="20" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/>
+              <circle cx="7.4" cy="8" r="1.25"/>
+              <rect x="6.15" y="10.2" width="2.5" height="7.65" rx=".35"/>
+              <path d="M10.5 10.2h2.45v1.05c.55-.82 1.3-1.25 2.58-1.25 2.25 0 3.27 1.45 3.27 3.78v4.07h-2.5v-3.88c0-1.22-.43-1.87-1.42-1.87-1.16 0-1.9.8-1.9 2.1v3.65h-2.48Z"/>
+            </svg>
+          </a>
+
+          <a class="contact-icon-link email-link"
+             href="mailto:rekhamathew0707@gmail.com"
+             aria-label="Email Rekha">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
+              <path d="m3 6 9 7 9-7"/>
+            </svg>
+            <span>rekhamathew0707@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  `);
+})();
