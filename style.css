@@ -352,3 +352,48 @@ html:not(.js) .portfolio-panel{position:relative;top:auto;transform:none;opacity
   .nav nav{gap:8px;font-size:12px;white-space:nowrap}
   .nav .contact-link{font-size:11px;white-space:nowrap;padding:9px 8px;flex:none}
 }
+
+/* Digital art gallery layout */
+.art-grid,
+.full-art-gallery .art-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.art-tile,
+.full-art-gallery .art-tile {
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.art-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: none;
+}
+
+.art-tile:focus-visible,
+.full-art-gallery .art-tile:target {
+  outline: 2px solid #a2b8ff;
+  outline-offset: 3px;
+}
+
+/* Responsive mobile layout */
+@media (max-width: 760px) {
+  .art-grid,
+  .full-art-gallery .art-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
