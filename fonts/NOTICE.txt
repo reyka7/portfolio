@@ -1,0 +1,4 @@
+General Sans — Indian Type Foundry / Fontshare. Original unmodified webfont files provided by Fontshare. Source: https://www.fontshare.com/fonts/general-sans
+License information: https://www.fontshare.com/licenses/fs-1-1
+
+Caveat — Caveat project authors; SIL Open Font License 1.1 (see Caveat-OFL.txt). Used solely for the handwritten design annotation.
