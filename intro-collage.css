@@ -1,0 +1,186 @@
+/* Handmade portrait collage — the rest of the portfolio is unchanged. */
+.intro-panel{
+  --portrait-size:min(43svh,395px);
+  --portrait-gap:26px;
+}
+@media(min-width:761px) and (min-height:651px){
+  .intro-panel .hello-text h1{
+    font-size:clamp(78px,10.5vw,calc(154px - 38px * var(--portrait-layout,1)));
+  }
+}
+.portrait-collage{
+  --collage-x:0px;--collage-y:0px;
+  --cream:#f7e6c8;--yellow:#ffbd34;--pink:#fa6e79;--cobalt:#174cc4;
+  width:min(79vw,calc(var(--portrait-size)*1.25));
+  overflow:visible;isolation:isolate;outline:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.portrait-collage:focus-visible{outline:2px dashed #f4d296;outline-offset:21px;border-radius:5px}
+.collage-frame,.collage-underlay{
+  position:absolute;inset:3px 3% 3px;overflow:hidden;
+  clip-path:polygon(1% 1%,21% 2%,38% 0%,61% 1%,82% 2%,99% 0%,98% 34%,100% 67%,98% 98%,76% 99%,54% 98%,27% 100%,0 98%,1% 72%,0 37%);
+}
+.collage-underlay{
+  background:#2260d8;transform:translate(-8px,5px) rotate(-5deg);
+  transition:transform .4s,background .4s;
+}
+.collage-frame{
+  z-index:2;background:#f5e3c1;transform:rotate(-1.8deg);
+  transition:transform .45s cubic-bezier(.2,.75,.25,1);
+  box-shadow:0 0 0 2px #f5e3c1;
+}
+.collage-paper{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 80% 20%,#fff6d7aa,transparent 45%),
+    repeating-linear-gradient(17deg,#00000004 0 1px,transparent 1px 5px),
+    url('images/intro/collage-paper.webp') center/cover,
+    #efdab7;
+  transition:filter .6s,transform .7s;
+}
+.collage-ink{
+  position:absolute;pointer-events:none;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .45s;
+}
+.collage-ink--blue{
+  width:59%;height:90%;left:-17%;bottom:-15%;
+  background:repeating-conic-gradient(from 8deg at 35% 65%,#2155cc 0 7deg,transparent 7deg 15deg);
+  mask-image:radial-gradient(ellipse,#000 0 55%,transparent 73%);
+  transform:rotate(-16deg);
+}
+.collage-ink--pink{
+  width:45%;height:35%;right:-10%;top:-5%;background:#ef6d78;
+  clip-path:polygon(5% 19%,40% 8%,53% 16%,98% 0%,100% 79%,69% 93%,36% 83%,0 100%);
+  transform:rotate(13deg);
+  mix-blend-mode:multiply;opacity:.75;
+}
+.collage-grid{
+  position:absolute;right:-4%;bottom:-3%;width:32%;height:34%;transform:rotate(-13deg);
+  background:repeating-linear-gradient(0deg,transparent 0 13px,#194dbd 14px 15px,transparent 16px 22px),
+             repeating-linear-gradient(90deg,transparent 0 13px,#194dbd 14px 15px,transparent 16px 22px);
+  opacity:.55;transition:transform .65s;
+}
+.collage-image{
+  position:absolute;z-index:3;bottom:0;overflow:hidden;pointer-events:none;
+  transition:opacity .34s ease,transform .6s cubic-bezier(.2,.85,.25,1);
+  /* The lower cutout is intentionally clipped to a clean horizontal edge. */
+}
+.portrait-collage .collage-image img{
+  position:absolute;left:0;top:0;width:100%;height:auto;object-fit:contain;transform:none;
+  filter:drop-shadow(3px 0 #ffc13c) drop-shadow(-3px 0 #ffc13c) drop-shadow(0 -3px #ffc13c) drop-shadow(0 3px #ffc13c);
+}
+.collage-image--main{height:103%;width:80%;left:10%;opacity:1;transform:translate(0,1.5%)}
+.collage-image--camera{height:100%;width:75%;left:11%;opacity:0;transform:translate(5%,8%) rotate(2deg)}
+.portrait-collage .collage-image--camera img{
+  filter:drop-shadow(3px 0 #f8e8c8) drop-shadow(-3px 0 #f8e8c8) drop-shadow(0 -3px #f8e8c8);
+}
+.collage-ring{
+  position:absolute;z-index:2;width:48%;aspect-ratio:1;border:3px solid #ef982c;border-radius:55% 45% 51% 49%;
+  top:7%;right:9%;transform:rotate(-24deg);box-shadow:3px 3px 0 -1px #e34f43;
+  transition:transform .6s;
+}
+.collage-spiral{
+  position:absolute;z-index:2;width:38%;height:32%;top:4%;left:3%;
+  border:2px solid #112957;border-left-color:transparent;border-bottom-color:transparent;
+  border-radius:52% 46% 61% 39%;transform:rotate(-31deg);
+  box-shadow:0 -4px 0 -2px #112957,0 -8px 0 -6px #112957;
+  transition:transform .6s;
+}
+.collage-doodle{position:absolute;z-index:5;line-height:1;pointer-events:none;transition:transform .6s,opacity .4s}
+.collage-doodle--shine{font:400 clamp(36px,6vw,65px)/1 'General Sans',sans-serif;color:#ffd94e;right:4%;top:13%;transform:rotate(13deg);text-shadow:2px 2px #a64c36,-1px -1px #a64c36}
+.collage-doodle--mini{font-size:35px;color:#f9f1d8;left:11%;top:25%;text-shadow:1px 1px #194dbd;transform:rotate(-11deg)}
+.collage-doodle--bolt{
+  width:12%;height:28%;left:5%;bottom:6%;background:#ef585e;filter:drop-shadow(2px 2px #2445a1);
+  clip-path:polygon(49% 0,100% 0,66% 40%,90% 41%,8% 100%,40% 57%,8% 56%);transform:rotate(14deg);
+}
+.collage-corner-dots{position:absolute;z-index:2;right:3%;top:5%;width:21%;height:23%;background:radial-gradient(#183c96 1.4px,transparent 1.9px) 0 0/9px 9px;opacity:.5;mask-image:linear-gradient(135deg,transparent,#000)}
+.collage-glint{
+  position:absolute;z-index:4;inset:0;opacity:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,#fff8cf99 48%,#fff 50%,transparent 65%);
+  transform:translateX(-110%);mix-blend-mode:screen;
+}
+.collage-focus{position:absolute;z-index:6;inset:12% 11% 11%;opacity:0;transform:scale(1.08);transition:opacity .3s,transform .45s;pointer-events:none}
+.collage-focus i{position:absolute;width:13%;height:15%;border:2px solid #fff3d8;filter:drop-shadow(1px 1px #1c40a2)}
+.collage-focus i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.collage-focus i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.collage-focus i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+.collage-focus i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.collage-tape{
+  position:absolute;z-index:5;left:8%;top:-1%;width:23%;height:8%;transform:rotate(-13deg);
+  clip-path:polygon(2% 7%,100% 0,97% 20%,100% 40%,95% 64%,99% 94%,0 100%,3% 77%,0 58%,3% 38%);
+  background:repeating-linear-gradient(45deg,#ffd25fd9 0 3px,#ffedb8d9 4px 7px);
+  transition:transform .5s;mix-blend-mode:normal;
+}
+.collage-sticker{
+  position:absolute;z-index:5;right:-2%;bottom:4%;width:18%;aspect-ratio:1;
+  display:grid;place-items:center;background:#fec53c;color:#16285d;
+  border:2px solid #f9f1d8;border-radius:48% 55% 45% 51%;transform:rotate(14deg);
+  box-shadow:3px 3px 0 #e36d72;transition:transform .5s;
+}
+.collage-sticker span{font:400 clamp(31px,6vw,68px)/1 'General Sans',sans-serif}
+.collage-orbit{
+  position:absolute;z-index:4;left:-3%;top:24%;width:25%;height:32%;
+  border:2px solid #ffe6a5;border-right-color:transparent;border-radius:47% 63% 53% 41%;
+  transform:rotate(20deg);box-shadow:-4px 2px 0 -2px #e99138;pointer-events:none;
+  transition:transform .45s;
+}
+.collage-edge-star{position:absolute;z-index:5;right:-3%;top:-6%;font-size:clamp(29px,4vw,55px);color:#ffcb52;line-height:1;transform:rotate(8deg);transition:transform .6s;pointer-events:none}
+.portrait-collage.is-revealed .collage-frame{transform:rotate(.7deg)}
+.portrait-collage.is-revealed .collage-image--main{opacity:0;transform:translate(-7%,2%) rotate(-3deg)}
+.portrait-collage.is-revealed .collage-image--camera{opacity:1;transform:translate(0,0)}
+.portrait-collage.is-revealed .collage-paper{filter:hue-rotate(25deg) saturate(1.1);transform:scale(1.05)}
+.portrait-collage.is-revealed .collage-focus{opacity:1;transform:scale(1)}
+.portrait-collage.is-revealed .collage-glint{animation:collage-flash .8s ease-out both}
+.portrait-collage.is-revealed .collage-ink--blue{transform:rotate(30deg) scale(1.25)}
+.portrait-collage.is-revealed .collage-ink--pink{transform:rotate(-8deg) translate(-12%,11%)}
+.portrait-collage.is-revealed .collage-grid{transform:rotate(4deg) translate(-10%,-7%)}
+.portrait-collage.is-revealed .collage-sticker{transform:rotate(-28deg) translate(-8%,-8%)}
+@media(hover:hover) and (pointer:fine){
+  .portrait-collage:hover .collage-frame{transform:translate(var(--collage-x),var(--collage-y)) rotate(.7deg)}
+  .portrait-collage:hover .collage-underlay{transform:translate(-10px,7px) rotate(5deg);background:#e76d81}
+  .portrait-collage:hover .collage-image--main{opacity:0;transform:translate(-7%,2%) rotate(-3deg)}
+  .portrait-collage:hover .collage-image--camera{opacity:1;transform:translate(0,0)}
+  .portrait-collage:hover .collage-paper{filter:hue-rotate(25deg) saturate(1.2);transform:scale(1.05)}
+  .portrait-collage:hover .collage-focus{opacity:1;transform:scale(1)}
+  .portrait-collage:hover .collage-glint{animation:collage-flash .8s ease-out both}
+  .portrait-collage:hover .collage-ink--blue{transform:rotate(32deg) scale(1.22)}
+  .portrait-collage:hover .collage-ink--pink{transform:rotate(-8deg) translate(-12%,11%)}
+  .portrait-collage:hover .collage-grid{transform:rotate(4deg) translate(-10%,-7%)}
+  .portrait-collage:hover .collage-ring{animation:collage-loop 3.8s ease-in-out infinite alternate}
+  .portrait-collage:hover .collage-spiral{transform:rotate(8deg) scale(1.17)}
+  .portrait-collage:hover .collage-doodle--shine{animation:collage-wiggle 1.6s ease-in-out infinite alternate}
+  .portrait-collage:hover .collage-doodle--mini{transform:translate(25px,14px) rotate(48deg) scale(.8)}
+  .portrait-collage:hover .collage-doodle--bolt{transform:translate(15px,-8px) rotate(-12deg)}
+  .portrait-collage:hover .collage-sticker{transform:rotate(-28deg) translate(-8%,-8%)}
+  .portrait-collage:hover .collage-tape{transform:rotate(-5deg) translateX(4px)}
+  .portrait-collage:hover .collage-orbit{transform:rotate(52deg) translateY(-6px)}
+  .portrait-collage:hover .collage-edge-star{transform:rotate(95deg) scale(1.15)}
+}
+@keyframes collage-flash{0%{opacity:0;transform:translateX(-110%)}24%{opacity:.75}100%{opacity:0;transform:translateX(110%)}}
+@keyframes collage-loop{from{transform:rotate(-24deg) scale(.95)}to{transform:rotate(29deg) scale(1.1)}}
+@keyframes collage-wiggle{from{transform:rotate(7deg) scale(.92)}to{transform:rotate(31deg) scale(1.12)}}
+@media(max-width:760px){
+  .intro-panel{--portrait-size:min(39svh,290px);--portrait-gap:25px}
+  .portrait-collage{width:min(76vw,calc(var(--portrait-size)*1.25))}
+}
+@media(max-height:620px){
+  .intro-panel{--portrait-size:min(35svh,245px);--portrait-gap:15px}
+  .hello-text h1{font-size:clamp(44px,10svh,78px)}
+}
+@media(prefers-reduced-motion:reduce){.portrait-collage{height:var(--portrait-size)}.collage-glint{display:none}}
+/* The invisible title/coin scene must not intercept the portrait's pointer. */
+.hero .portfolio-panel,.hero .coin-stage{pointer-events:none}
+/* Maintain a bottom-aligned crop on narrow portrait screens. */
+.portrait-collage .collage-image img{min-height:100%;object-fit:cover;object-position:center top}
+
+/* Disable the retired full-screen particle effect even if its old container remains. */
+.hero .portrait-sparks{display:none!important;pointer-events:none!important}
+/* One gentle rightward hand wave per mouse hover. */
+.hello-text .wave{transform-origin:70% 85%}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .hello-text .wave:hover{animation:rekha-wave .58s ease-in-out 1}
+}
+@keyframes rekha-wave{
+  0%,100%{transform:rotate(0deg)}
+  44%{transform:rotate(17deg)}
+  70%{transform:rotate(7deg)}
+}
