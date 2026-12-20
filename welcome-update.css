@@ -1,0 +1,68 @@
+/* Rekha — approved welcome scene: inline design, sparkles and flying coins. */
+/* Load after all existing stylesheets. No rules outside the welcome scene. */
+.portfolio-panel .portfolio-title {
+  font-size:var(--welcome-title-size,var(--portfolio-size));
+  line-height:1.12;
+}
+.portfolio-title #my-word,.portfolio-title #portfolio-word {flex:none}
+.portfolio-title .portfolio-insertion {
+  flex:0 0 var(--welcome-gap,clamp(15px,3.2vw,50px));
+  width:var(--welcome-gap,clamp(15px,3.2vw,50px));
+  align-self:stretch;
+  letter-spacing:inherit;
+}
+.portfolio-title .design-arrow {display:none}
+.portfolio-title .design-note {
+  position:absolute; top:0; bottom:auto; left:50%;
+  transform:translateX(-50%); display:block;
+  font:inherit; letter-spacing:inherit; line-height:inherit;
+  pointer-events:none; white-space:nowrap;
+}
+.portfolio-title .design-word {
+  display:block; font:inherit; letter-spacing:inherit; line-height:inherit;
+  padding-bottom:.12em;
+  opacity:var(--welcome-reveal,0);
+  transform:translateY(calc((1 - var(--welcome-reveal,0))*.12em))
+            scale(calc(.91 + .09 * var(--welcome-reveal,0)));
+  color:#bdc9ff;
+  background:linear-gradient(112deg,#92bfff,#e2bbff 23%,#fff3bb 43%,#a1f3dd 59%,#a7b9ff 75%,#f6c4fd);
+  background-size:220% 100%;background-clip:text;-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:holographic-shift 5s ease-in-out infinite alternate;
+  will-change:opacity,transform;
+}
+.welcome-spark {
+  position:absolute;top:45%;display:block;pointer-events:none;z-index:5;
+  line-height:1;opacity:0;text-shadow:0 0 10px currentColor;
+  will-change:transform,opacity;
+}
+.coin-stage .welcome-coin-wing {
+  position:absolute;top:23%;width:47%;height:37%;opacity:0;
+  pointer-events:none;z-index:-1;filter:drop-shadow(0 0 3px #dbe9ff42);
+}
+.welcome-coin-wing.left {right:89%;transform-origin:92% 78%}
+.welcome-coin-wing.right {left:89%;transform-origin:8% 78%}
+.welcome-feathers {display:block;height:100%;width:100%;position:relative;transform:rotate(-17deg)}
+.welcome-coin-wing.right .welcome-feathers {transform:scaleX(-1) rotate(-17deg)}
+.welcome-feather {
+  position:absolute;display:block;
+  background:linear-gradient(115deg,#fff 10%,#e8eff7 64%,#a8b6cb 100%);
+  border-radius:85% 18% 80% 35%;transform-origin:90% 80%;
+  box-shadow:inset 0 0 0 1px #fff8;
+}
+.welcome-feather:nth-child(1){width:88%;height:58%;left:0;top:0;transform:rotate(9deg)}
+.welcome-feather:nth-child(2){width:74%;height:48%;left:15%;top:22%;transform:rotate(-7deg)}
+.welcome-feather:nth-child(3){width:62%;height:40%;left:29%;top:40%;transform:rotate(-18deg)}
+.welcome-feather:nth-child(4){width:44%;height:34%;left:48%;top:57%;transform:rotate(-30deg)}
+/* Static readable title for browsers/users with animation disabled. */
+@media(prefers-reduced-motion:reduce) {
+  .portfolio-panel .portfolio-title{font-size:min(var(--portfolio-size),10vw)}
+  .portfolio-title .portfolio-insertion {flex:0 0 auto;width:auto;align-self:baseline;margin:0 .20em}
+  .portfolio-title .design-note {position:static;transform:none}
+  .portfolio-title .design-word {opacity:1;transform:none;animation:none}
+  .welcome-spark,.welcome-coin-wing{display:none!important}
+}
+html:not(.js) .portfolio-panel .portfolio-title {font-size:min(var(--portfolio-size),10vw)}
+html:not(.js) .portfolio-title .portfolio-insertion {flex:0 0 auto;width:auto;align-self:baseline;margin:0 .20em}
+html:not(.js) .portfolio-title .design-note {position:static;transform:none}
+html:not(.js) .portfolio-title .design-word {opacity:1;transform:none;animation:none}

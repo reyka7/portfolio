@@ -19,8 +19,25 @@ function showLetters(letters,start,end,p){
     if(letter._shown!==prog){letter._shown=prog;letter.style.opacity=String(prog);letter.style.transform='translateY('+((1-prog)*27)+'px)'}
   }
 }
+// Welcome-only: the existing design note becomes an inline holographic word.
+const welcomeTitle=$('.portfolio-title'),welcomeInsertion=$('.portfolio-insertion'),welcomeDesign=$('.design-word');
+const welcomeSparks=Array.from({length:15},(_,i)=>{
+  const el=document.createElement('span');
+  el.className='welcome-spark';
+  el.textContent=i%4===0?'✧':i%3===0?'·':'✦';
+  el.style.color=['#fff','#ffe7ad','#b9cfff','#e4c2ff','#9df6d8'][i%5];
+  el.setAttribute('aria-hidden','true');
+  welcomeInsertion.append(el);
+  return {el,angle:i*2.39996,delay:(i%4)*.0028,scale:.6+(i%3)*.22,index:i};
+});
 coins.forEach(coin=>{
   const body=$('.coin-body',coin);
+  for(const dir of ['left','right']){
+    const wing=document.createElement('span');
+    wing.className='welcome-coin-wing '+dir;
+    wing.innerHTML='<span class="welcome-feathers">'+ '<i class="welcome-feather"></i>'.repeat(4)+'</span>';
+    coin.insertBefore(wing,body);
+  }
   for(let z=-6;z<=6;z++){
     const disk=document.createElement('div');disk.className='coin-layer';disk.style.transform='translateZ('+z+'px)';body.append(disk)
   }
@@ -33,9 +50,9 @@ function bounce(t){let n=7.5625,d=2.75;if(t<1/d)return n*t*t;if(t<2/d)return n*(
 // Scatter is picked once per visit, so reversing the scroll retraces the same
 // paths instead of respawning the coins. Two settle below, one above.
 const coinConfig=[
-  {start:.642,end:.765,fraction:.19,level:'below',rx:25,ry:-26,rz:-14,spin:520},
-  {start:.676,end:.814,fraction:.69,level:'below',rx:35,ry:27,rz:12,spin:-640},
-  {start:.659,end:.79,fraction:.84,level:'above',rx:22,ry:-29,rz:-19,spin:580}
+  {start:.642,end:.765,fraction:.19,level:'below',rx:25,ry:-26,rz:-14,spin:520,fly:.891,flyEnd:.974,direction:-1},
+  {start:.676,end:.814,fraction:.69,level:'below',rx:35,ry:27,rz:12,spin:-640,fly:.904,flyEnd:.990,direction:-1},
+  {start:.659,end:.79,fraction:.84,level:'above',rx:22,ry:-29,rz:-19,spin:580,fly:.898,flyEnd:.981,direction:1}
 ].map(q=>({...q,fraction:q.fraction+(Math.random()-.5)*.055,rz:q.rz+(Math.random()-.5)*9}));
 let geometry=null,lastHeroProgress=-1,portfolioOffset=0;
 let portraitCelebrated=false,portraitCanBurst=false;
@@ -68,9 +85,18 @@ portraitFigure?.addEventListener('click',()=>portraitBurst());
 portraitFigure?.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();portraitBurst();}});
 
 function measureHero(){
-  const stage=coinStage.getBoundingClientRect(),title=$('.portfolio-title').getBoundingClientRect(),kicker=$('.portfolio-kicker').getBoundingClientRect();
+  // Restore the unexpanded layout before measuring; this avoids resize drift.
+  welcomeTitle.style.removeProperty('--welcome-title-size');
+  welcomeInsertion.style.removeProperty('--welcome-gap');
+  welcomeDesign.style.removeProperty('--welcome-reveal');
+  const stage=coinStage.getBoundingClientRect(),title=welcomeTitle.getBoundingClientRect(),kicker=$('.portfolio-kicker').getBoundingClientRect();
   const my=$('#my-word').getBoundingClientRect(),word=$('#portfolio-word').getBoundingClientRect();
-  geometry={w:stage.width,h:stage.height,left:my.left-stage.left,width:word.right-my.left,top:title.top-stage.top-portfolioOffset,kickerBottom:kicker.bottom-stage.top-portfolioOffset,bottom:title.bottom-stage.top-portfolioOffset,sizes:coins.map(c=>c.offsetWidth)};
+  const base=parseFloat(getComputedStyle(welcomeTitle).fontSize);
+  const gap=welcomeInsertion.getBoundingClientRect().width;
+  const designWidth=welcomeDesign.offsetWidth;
+  const finalWidth=my.width+word.width+designWidth+base*.40;
+  const fit=Math.min(1,(stage.width*.92-3)/Math.max(1,finalWidth));
+  geometry={w:stage.width,h:stage.height,left:my.left-stage.left,width:word.right-my.left,top:title.top-stage.top-portfolioOffset,kickerBottom:kicker.bottom-stage.top-portfolioOffset,bottom:title.bottom-stage.top-portfolioOffset,sizes:coins.map(c=>c.offsetWidth),base,gap,designWidth,fit};
 }
 function updateHero(scrollProgress){
   // All opening beats depend solely on scroll position. Pausing the scroll
@@ -90,9 +116,21 @@ function updateHero(scrollProgress){
   if(portrait<.1)portraitCelebrated=false;
   pin.style.setProperty('--greeting-opacity',String(greeting));
   pin.style.setProperty('--greeting-y',((1-greeting)*22)+'px');
-  pin.style.setProperty('--design-arrow-progress',String(smooth(.825,.865,p)));
-  pin.style.setProperty('--design-arrow-opacity',String(smooth(.825,.84,p)));
-  pin.style.setProperty('--design-word-opacity',String(smooth(.87,.915,p)));
+  // Move the original words apart and reveal "design" in the opening.
+  const open=smooth(.825,.875,p),reveal=smooth(.844,.886,p);
+  const scale=mix(1,geometry.fit,open);
+  welcomeTitle.style.setProperty('--welcome-title-size',geometry.base*scale+'px');
+  welcomeInsertion.style.setProperty('--welcome-gap',mix(geometry.gap,(geometry.designWidth+geometry.base*.40)*scale,open)+'px');
+  welcomeDesign.style.setProperty('--welcome-reveal',String(reveal));
+  welcomeTitle.setAttribute('aria-label',reveal>.6?'my design portfolio':'my portfolio');
+  // Deterministic sparkles: the scroll controls every frame, even in reverse.
+  welcomeSparks.forEach(({el,angle,delay,scale:s,index})=>{
+    const f=clamp((p-.842-delay)/.050),show=f>0&&f<1;
+    el.style.opacity=show?String(Math.sin(Math.PI*f)**.8):'0';
+    el.style.fontSize=Math.max(8,geometry.base*.17*s)+'px';
+    el.style.left=(17+66*(index%5)/4)+'%';
+    el.style.transform='translate(-50%,-50%) translate('+Math.cos(angle)*geometry.base*.68*f+'px,'+Math.sin(angle)*geometry.base*.68*f+'px) scale('+(Math.sin(Math.PI*f)*.7+.3)+') rotate('+(f*65)+'deg)';
+  });
   pin.style.setProperty('--intro-opacity',String(1-introExit));
   pin.style.setProperty('--intro-y',(-introExit*60)+'px');
   pin.style.setProperty('--name-layout',String(name));
@@ -111,14 +149,27 @@ function updateHero(scrollProgress){
   coinStage.style.visibility=p<.635||p>=1?'hidden':'visible';
   if(p<.635||p>=1)return;
   coins.forEach((coin,i)=>{
-    const q=coinConfig[i],size=sizes[i],t=clamp((p-q.start)/(q.end-q.start)),settle=bounce(t),out=smooth(.962,1,p);
-    const x=clamp(left+width*q.fraction-size/2+Math.sin(t*Math.PI)*(i===1?-1:1)*Math.min(w*.04,38),3,w-size-3);
+    const q=coinConfig[i],size=sizes[i],t=clamp((p-q.start)/(q.end-q.start)),settle=bounce(t);
+    const flight=clamp((p-q.fly)/(q.flyEnd-q.fly));
+    const lift=flight*flight,wing=smooth(q.fly-.014,q.fly+.008,p);
+    const flutter=Math.sin(Math.max(0,flight)*Math.PI*19);
+    let x=clamp(left+width*q.fraction-size/2+Math.sin(t*Math.PI)*(i===1?-1:1)*Math.min(w*.04,38),3,w-size-3);
     const targetY=q.level==='above'?(top+kickerBottom-size)/2:Math.min(h-size-14,bottom+(i===0?size*.14:size*.28));
-    const y=mix(-size*1.2,targetY,settle)+portfolioOffset;
-    const spin=(1-t)*q.spin;
-    coin.style.opacity=String(smooth(q.start,q.start+.018,p)*(1-out));
-    coin.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) rotateZ('+(q.rz+Math.sin(t*Math.PI)*20).toFixed(1)+'deg)';
-    $('.coin-body',coin).style.transform='rotateX('+(q.rx+spin*.45).toFixed(1)+'deg) rotateY('+(q.ry+spin).toFixed(1)+'deg)'
+    let y=mix(-size*1.2,targetY,settle)+portfolioOffset;
+    if(flight>0){
+      // A/B exit LEFT, C exits RIGHT, with a curved upward flutter.
+      const edge=q.direction<0?-size*2:w+size*2;
+      x=mix(x,edge,.35*flight+.65*lift);
+      y-=(targetY+size*.95)*lift+Math.sin(flight*Math.PI)*size*.65+flutter*size*.09*smooth(0,.2,flight)*(1-flight);
+    }
+    const spin=(1-t)*q.spin,straight=smooth(q.fly-.008,q.fly+.032,p);
+    coin.style.opacity=String(smooth(q.start,q.start+.018,p)*(1-smooth(.83,1,flight)));
+    coin.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) rotateZ('+(q.rz+Math.sin(t*Math.PI)*20+flight*q.direction*12).toFixed(1)+'deg) scale('+mix(1,.63,flight)+')';
+    $('.coin-body',coin).style.transform='rotateX('+mix(q.rx+spin*.45,12,straight).toFixed(1)+'deg) rotateY('+mix(q.ry+spin,0,straight).toFixed(1)+'deg)';
+    $$('.welcome-coin-wing',coin).forEach((el,j)=>{
+      el.style.opacity=String(wing);
+      el.style.transform='scale('+wing+') rotate('+((j===0?1:-1)*(flutter*24-7))+'deg)';
+    });
   })
 }
 const navLinks=$$('.nav nav a');
