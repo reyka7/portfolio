@@ -6,6 +6,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="fonts/general-sans-500.woff2" as="font" type="font/woff2" crossorigin>
 <title>Rekha — Portfolio</title><link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="intro-collage.css">
 </head>
 <body>
 <header class="nav">
@@ -18,11 +19,44 @@
   <div class="hero-pin">
     <div class="intro-panel">
       <div class="hello-text"><h1><span class="greeting-line">Hi <span class="wave" role="img" aria-label="waving hand">👋</span></span><span class="name-line">I'm Rekha</span></h1></div>
-      <figure class="portrait" tabindex="0" aria-label="Portrait of Rekha — hover or tap for a surprise">
-        <img src="images/moi.webp" alt="Portrait of Rekha" width="1949" height="2048" fetchpriority="high">
-      </figure>
+      <figure class="portrait portrait-collage" tabindex="0" role="button" aria-pressed="false" aria-label="Portrait of Rekha — hover, tap or press Enter to reveal the camera portrait">
+
+  <div class="collage-underlay" aria-hidden="true"></div>
+
+  <div class="collage-frame">
+    <div class="collage-paper" aria-hidden="true"></div>
+    <div class="collage-ink collage-ink--blue" aria-hidden="true"></div>
+    <div class="collage-ink collage-ink--pink" aria-hidden="true"></div>
+    <div class="collage-grid" aria-hidden="true"></div>
+    <div class="collage-spiral" aria-hidden="true"></div>
+    <div class="collage-ring" aria-hidden="true"></div>
+
+    <div class="collage-image collage-image--main">
+      <img src="images/intro/rekha-main.webp" alt="Rekha smiling in a blue shirt" width="1217" height="1292" fetchpriority="high">
     </div>
-    <div class="portrait-sparks" aria-hidden="true"></div>
+
+    <div class="collage-image collage-image--camera">
+      <img src="images/intro/rekha-camera.webp" alt="Rekha holding a digital camera" width="1438" height="2048" fetchpriority="high">
+    </div>
+
+    <div class="collage-glint" aria-hidden="true"></div>
+    <div class="collage-focus" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+    </div>
+
+    <div class="collage-doodle collage-doodle--shine" aria-hidden="true">✦</div>
+    <div class="collage-doodle collage-doodle--mini" aria-hidden="true">✧</div>
+    <div class="collage-doodle collage-doodle--bolt" aria-hidden="true"></div>
+    <div class="collage-corner-dots" aria-hidden="true"></div>
+  </div>
+
+  <div class="collage-tape" aria-hidden="true"></div>
+  <div class="collage-sticker" aria-hidden="true"><span>✳</span></div>
+  <div class="collage-orbit" aria-hidden="true"></div>
+  <div class="collage-edge-star" aria-hidden="true">✧</div>
+
+</figure>
+    </div>
     <div class="portfolio-panel">
       <div class="portfolio-kicker">
         <p id="this-is" class="letter-line" aria-label="Welcome to">Welcome to</p>
@@ -285,5 +319,6 @@
 </footer>
 </main>
 <script src="app.js"></script>
+<script src="intro-collage.js"></script>
 </body>
 </html>
