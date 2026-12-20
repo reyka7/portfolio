@@ -312,3 +312,8 @@
  #greatest-investment .investment-message{padding-right:24px}
  #greatest-investment .wink-emoticon{width:23px;height:23px}
 }
+/* Prevent Singapore title from being cropped */
+.rk-place-card:nth-child(2) .rk-place-title {
+  line-height: 1.18;
+  padding-bottom: 0.08em;
+}
