@@ -1,0 +1,314 @@
+/* Rekha — Places, image-first 3D cards. Add after style.css. */
+.rk-place-filters {position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.rk-places {scroll-margin-top:var(--nav,65px);background:#000;color:#fff;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:clamp(50px,8svh,90px) clamp(22px,7vw,105px) 72px}
+.rk-places-inner {width:100%;max-width:1010px;text-align:center}
+.rk-places h2 {font-size:clamp(36px,5.15vw,73px);font-weight:500;line-height:1.04;letter-spacing:-.066em;margin:0 auto clamp(28px,5svh,44px);max-width:990px;text-wrap:balance}
+.rk-places-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(13px,2vw,23px);width:100%;max-width:970px;margin-inline:auto}
+.rk-place-card {appearance:none;-webkit-appearance:none;position:relative;display:block;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;width:100%;height:auto;aspect-ratio:1.84;min-height:218px;perspective:1000px;border-radius:14px;cursor:pointer;box-sizing:border-box;touch-action:manipulation}
+.rk-place-card * {box-sizing:border-box}
+.rk-place-card.is-tilting {z-index:2}
+.rk-place-card:focus-visible {outline:2px solid #dcd0ff;outline-offset:4px}
+.rk-place-tilt,.rk-place-turn {display:block;position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.rk-place-tilt {transform:rotateX(var(--rk-rx,0deg)) rotateY(var(--rk-ry,0deg)) translateZ(var(--rk-lift,0px));transition:transform .17s cubic-bezier(.2,.7,.3,1)}
+.rk-place-turn {transition:transform .62s cubic-bezier(.25,.7,.3,1);transform:rotateY(0deg)}
+.rk-place-card.is-flipped .rk-place-turn {transform:rotateY(180deg)}
+.rk-place-face {position:absolute;inset:0;display:block;overflow:hidden;border-radius:14px;border:1px solid #ffffff37;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rk-place-front {background:#171717;isolation:isolate;box-shadow:0 6px 20px #0006}
+.rk-place-front::after {content:"";position:absolute;inset:50% 0 0 46%;background:radial-gradient(ellipse at 100% 100%,#000b 0,transparent 73%);z-index:3;pointer-events:none}
+.rk-place-name {position:absolute;z-index:4;bottom:14px;right:14px;text-align:right;font-size:clamp(20px,2.1vw,27px);font-weight:500;letter-spacing:-.025em;line-height:1.1;color:#fff;text-shadow:0 1px 4px #000,0 2px 11px #000;pointer-events:none}
+.rk-place-back {transform:rotateY(180deg);background:#141219;border-color:#70637f;display:flex;flex-direction:column;justify-content:center;padding:26px;gap:13px;text-align:left;box-shadow:inset 0 1px 1px #ffffff16}
+.rk-place-title {display:block;width:fit-content;font-size:clamp(32px,4.2vw,49px);font-weight:500;letter-spacing:-.045em;line-height:1.02;color:#bdc9ff;background:linear-gradient(112deg,#92bfff,#e2bbff 23%,#fff3bb 43%,#a1f3dd 59%,#a7b9ff 75%,#f6c4fd);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:rk-holographic-shift 5s ease-in-out infinite alternate}
+@keyframes rk-holographic-shift {to{background-position:100% 0}}
+.rk-place-description {font-size:clamp(16px,1.45vw,19px);line-height:1.42;color:#f0edf4;font-weight:400;display:block;max-width:420px}
+@media(max-width:760px){
+ .rk-places {min-height:0;padding:54px 5vw 60px}
+ .rk-places h2 {font-size:clamp(34px,8.75vw,58px)}
+ .rk-places-grid {grid-template-columns:1fr;max-width:440px;gap:14px}
+ .rk-place-card {min-height:235px;aspect-ratio:1.65}
+ .rk-place-card:nth-child(2){min-height:285px}
+ .rk-place-back {padding:20px;gap:12px}
+ .rk-place-title {font-size:38px}
+ .rk-place-description {font-size:17px}
+}
+@media(max-width:380px){.rk-place-card:nth-child(2){min-height:310px}.rk-place-back{padding:18px}.rk-place-title{font-size:35px}}
+@media(prefers-reduced-motion:reduce){.rk-place-tilt,.rk-place-turn{transition:none}.rk-place-title{animation:none}.rk-place-tilt{transform:none}}
+/* The approved photo collage layers, copied from the preview. */
+.rk-collage-scene{display:block;position:absolute;inset:0;overflow:hidden;background:#d8ccae url("images/places/collage/paper.webp") center/cover;isolation:isolate;pointer-events:none}
+.rk-collage-piece{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);transform:rotate(var(--r,0deg));z-index:var(--z,0);display:block;filter:drop-shadow(1px 3px 2px #1a121b65)}
+.rk-collage-piece::before{content:"";position:absolute;inset:-4px;background:#f8f0df;z-index:-1;clip-path:polygon(0 0,30% 1.4%,62% .2%,100% 1%,99% 36%,100% 70%,99% 100%,71% 98%,45% 100%,0 98.5%,1% 66%,0 37%)}
+.rk-place-front .rk-collage-piece img{inset:0;position:absolute;height:100%;width:100%;display:block;object-fit:cover;object-position:var(--pos,50% 50%);filter:none!important;transform:none!important;background:none;pointer-events:none;mask-image:none;-webkit-mask-image:none}
+.rk-collage-piece.museum::before,.rk-collage-piece.dhow::before{display:none}
+.rk-collage-piece.museum img,.rk-collage-piece.dhow img{object-fit:contain;filter:drop-shadow(1px 1px 0 #fffc) drop-shadow(-1px -1px 0 #fffc)!important}
+.rk-collage-ink{position:absolute;display:block;z-index:8;pointer-events:none}
+.rk-collage-ink.ink-one{width:17%;height:31%;border:2px solid var(--ink,#ffdd43);border-radius:47% 49% 43% 55%;transform:rotate(-26deg);border-bottom-color:transparent;border-left-color:transparent}
+.rk-collage-ink.ink-two{width:8%;aspect-ratio:1;background:var(--ink,#ffdd43);clip-path:polygon(50% 0,59% 39%,96% 15%,71% 46%,100% 54%,65% 64%,78% 100%,51% 74%,22% 100%,34% 63%,0 56%,34% 43%,9% 12%,42% 37%);transform:rotate(13deg);filter:drop-shadow(1px 1px 0 #4b302a)}
+.rk-collage-india{--ink:#ffce34;background-color:#cf563c;background-position:12% 34%}
+.rk-collage-india .mural{--x:-4%;--y:-10%;--w:45%;--h:109%;--r:-6deg;--z:1;--pos:52% 55%}
+.rk-collage-india .architecture{--x:40%;--y:-17%;--w:42%;--h:78%;--r:8deg;--z:2;--pos:50% 29%}
+.rk-collage-india .chai{--x:78%;--y:-5%;--w:27%;--h:110%;--r:-6deg;--z:3;--pos:50% 45%}
+.rk-collage-india .friends{--x:5%;--y:40%;--w:75%;--h:68%;--r:-3deg;--z:6}
+.rk-collage-india .friends::before{inset:-5px;background:#ffdb76}
+.rk-collage-india .friends img{object-fit:contain;background:#fff}
+.rk-collage-india .ink-one{top:6%;left:35%;transform:rotate(-95deg)}
+.rk-collage-india .ink-two{top:6%;right:2%;width:8%}
+.rk-collage-singapore{--ink:#f7ed82;background-position:79% 30%}
+.rk-collage-singapore .street{--x:30%;--y:-12%;--w:75%;--h:53%;--r:3deg;--z:1}
+.rk-collage-singapore .mbs{--x:-3%;--y:-4%;--w:40%;--h:107%;--r:-5deg;--z:2;--pos:47% 84%}
+.rk-collage-singapore .studio{--x:37%;--y:16%;--w:33%;--h:76%;--r:8deg;--z:3;--pos:55% 52%}
+.rk-collage-singapore .sketch{--x:3%;--y:74%;--w:34%;--h:43%;--r:9deg;--z:4;--pos:47% 32%}
+.rk-collage-singapore .exhibition{--x:60%;--y:12%;--w:40%;--h:88%;--r:-5deg;--z:5;--pos:50% 80%}
+.rk-collage-singapore .ink-one{top:7%;left:28%;transform:rotate(9deg)}
+.rk-collage-singapore .ink-two{top:7%;right:2%}
+.rk-collage-dubai{--ink:#f5be35;background-position:16% 88%}
+.rk-collage-dubai .old-town{--x:42%;--y:-13%;--w:62%;--h:119%;--r:5deg;--z:1;--pos:55% 61%}
+.rk-collage-dubai .burj{--x:-3%;--y:-5%;--w:44%;--h:112%;--r:-6deg;--z:2;--pos:50% 60%}
+.rk-collage-dubai .museum{--x:25%;--y:44%;--w:67%;--h:55%;--r:-6deg;--z:5}
+.rk-collage-dubai .ink-one{top:3%;left:47%;transform:rotate(50deg)}
+.rk-collage-dubai .ink-two{top:58%;left:7%;width:7%}
+.rk-collage-kuwait{--ink:#ffce55;background-position:78% 70%}
+.rk-collage-kuwait .marina{--x:31%;--y:32%;--w:77%;--h:77%;--r:4deg;--z:1;--pos:57% 56%}
+.rk-collage-kuwait .souq{--x:33%;--y:-14%;--w:75%;--h:63%;--r:-5deg;--z:2;--pos:50% 40%}
+.rk-collage-kuwait .towers{--x:0%;--y:-13%;--w:50%;--h:114%;--r:-6deg;--z:3;--pos:50% 2%}
+.rk-collage-kuwait .towers img{object-fit:cover}
+.rk-collage-kuwait .dhow{--x:18%;--y:63%;--w:61%;--h:40%;--r:-5deg;--z:5}
+.rk-collage-kuwait .ink-one{top:13%;left:40%;transform:rotate(-44deg);--ink:#f98f85}
+.rk-collage-kuwait .ink-two{top:5%;right:5%;width:7%}
+.rk-collage-india .friends{--y:39%;--h:61%;--w:74%}
+.rk-collage-singapore .mbs{overflow:hidden;--h:106%}
+.rk-place-front .rk-collage-singapore .mbs img{transform:scale(1.52)!important;transform-origin:50% 84%}
+.rk-collage-singapore .exhibition{--x:60%;--y:8%;--h:84%;--w:40%;--pos:50% 100%}
+.rk-collage-singapore .sketch{--y:76%;--w:31%;--h:40%}
+.rk-collage-india .mural::before,.rk-collage-india .architecture::before,.rk-collage-india .chai::before{display:none}
+.rk-collage-india .mural img{clip-path:polygon(0 0,94% 0,97% 17%,92% 37%,99% 55%,89% 83%,100% 100%,0 100%)}
+.rk-collage-india .architecture img{clip-path:polygon(0 4%,19% 0,47% 4%,72% 1%,100% 0,97% 93%,76% 96%,52% 89%,33% 100%,7% 91%,0 96%)}
+.rk-collage-india .chai img{clip-path:polygon(8% 0,100% 0,100% 100%,0 100%,7% 77%,0 61%,7% 37%,1% 22%)}
+.rk-collage-singapore{background:#89aeb4 url("images/places/collage/paper.webp") 45% 64%/cover}
+.rk-collage-singapore::before{content:"";position:absolute;inset:0;background:linear-gradient(125deg,#76b5c0bc,#f9d78950 56%,#e59ea9c2);mix-blend-mode:multiply;z-index:0}
+.rk-collage-singapore .street{--x:22%;--y:-10%;--w:82%;--h:49%;--r:4deg;--z:1}
+.rk-collage-singapore .street::before{display:none}
+.rk-collage-singapore .street img{clip-path:polygon(0 0,100% 0,100% 90%,88% 84%,78% 94%,62% 89%,53% 100%,38% 87%,23% 94%,14% 80%,0 90%)}
+.rk-collage-singapore .mbs{--x:-5%;--y:5%;--w:41%;--h:96%;--r:-5deg;--z:2;overflow:visible}
+.rk-collage-singapore .mbs::before{display:none}
+.rk-place-front .rk-collage-singapore .mbs img{transform:none!important;object-fit:cover;object-position:48% 100%;clip-path:polygon(0 0,76% 0,100% 17%,94% 39%,99% 50%,88% 73%,100% 100%,0 100%)}
+.rk-collage-singapore .studio{--x:28%;--y:21%;--w:43%;--h:75%;--r:8deg;--z:3;--pos:54% 52%}
+.rk-collage-singapore .studio::before{inset:-4px;background:#f9cf61;clip-path:ellipse(48% 48% at 50% 50%)}
+.rk-collage-singapore .studio img{clip-path:ellipse(47% 47% at 50% 50%)}
+.rk-collage-singapore .sketch{--x:2%;--y:68%;--w:37%;--h:43%;--r:-10deg;--z:4}
+.rk-collage-singapore .sketch::before{inset:-3px;background:#ffe08a;clip-path:polygon(3% 0,93% 4%,98% 32%,96% 55%,100% 85%,95% 100%,3% 100%,0 79%,4% 61%,0 42%,3% 21%)}
+.rk-collage-singapore .sketch img{clip-path:polygon(3% 0,93% 4%,98% 32%,96% 55%,100% 85%,95% 100%,3% 100%,0 79%,4% 61%,0 42%,3% 21%)}
+.rk-collage-singapore .exhibition{--x:59%;--y:11%;--w:43%;--h:93%;--r:-4deg;--z:5;--pos:48% 100%}
+.rk-collage-singapore .exhibition::before{display:none}
+.rk-collage-singapore .exhibition img{clip-path:polygon(8% 0,74% 2%,91% 0,100% 15%,100% 100%,4% 100%,0 80%,5% 60%,0 44%,7% 28%)}
+.rk-collage-singapore .ink-one{left:28%;top:8%;width:16%;height:28%;--ink:#f4d949}
+.rk-collage-dubai{--ink:#ffda59;background:#d68e64 url("images/places/collage/paper.webp") 49% 37%/cover}
+.rk-collage-dubai::before{content:"";position:absolute;inset:0;background:linear-gradient(123deg,#d05d42c9 5%,#f9bf4da3 47%,#8873af9e 92%);mix-blend-mode:multiply;z-index:0}
+.rk-collage-dubai::after{content:"";position:absolute;left:28%;top:0;width:33%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#eed07d 0 3px,#ffda5900 3px 7px);opacity:.80;z-index:1}
+.rk-collage-dubai .old-town{--x:1%;--y:15%;--w:35%;--h:89%;--r:-9deg;--z:2;--pos:45% 55%}
+.rk-collage-dubai .old-town::before{display:none}
+.rk-collage-dubai .old-town img{clip-path:polygon(0 8%,30% 2%,42% 18%,60% 7%,100% 13%,94% 43%,99% 67%,88% 95%,0 100%)}
+.rk-collage-dubai .burj{--x:17%;--y:-7%;--w:34%;--h:102%;--r:5deg;--z:3;--pos:50% 55%}
+.rk-collage-dubai .burj::before{display:none}
+.rk-collage-dubai .burj img{clip-path:polygon(5% 2%,68% 0,83% 12%,93% 26%,100% 36%,91% 51%,100% 73%,90% 87%,98% 98%,0 100%,8% 78%,0 63%,9% 42%,3% 18%)}
+.rk-collage-dubai .dragon{--x:60%;--y:20%;--w:46%;--h:62%;--r:10deg;--z:5;--pos:78% 53%}
+.rk-collage-dubai .dragon::before{display:none}
+.rk-collage-dubai .dragon img{clip-path:polygon(7% 8%,28% 1%,49% 6%,68% 0,94% 11%,100% 35%,94% 52%,100% 73%,85% 92%,62% 100%,41% 92%,20% 99%,3% 78%,0 51%)}
+.rk-collage-dubai .museum{--x:28%;--y:51%;--w:55%;--h:47%;--r:-8deg;--z:6}
+.rk-collage-dubai .ink-one{top:2%;left:75%;transform:rotate(-35deg);height:28%;width:16%}
+.rk-collage-dubai .ink-two{top:62%;left:7%;width:8%}
+.rk-collage-dubai .ink-two::after{content:"";position:absolute;inset:0;background:#f7b24a}
+.rk-collage-kuwait{--ink:#ffdd72;background:#287f91 url("images/places/collage/paper.webp") 35% 71%/cover}
+.rk-collage-kuwait::before{content:"";position:absolute;inset:0;background:linear-gradient(126deg,#57a8c8d9 0%,#59c6c9aa 38%,#c89b5cb0 78%,#d78b71a3 100%);mix-blend-mode:multiply;z-index:0}
+.rk-collage-kuwait::after{content:"";position:absolute;width:37%;aspect-ratio:1;left:8%;top:6%;border-radius:50%;background:repeating-linear-gradient(118deg,#f9cf6d 0 3px,#ffdf8700 3px 7px);opacity:.79;z-index:1}
+.rk-collage-kuwait .marina{--x:37%;--y:48%;--w:69%;--h:61%;--r:7deg;--z:2;--pos:52% 56%}
+.rk-collage-kuwait .marina::before{display:none}
+.rk-collage-kuwait .marina img{clip-path:polygon(0 12%,18% 5%,34% 11%,51% 0,68% 6%,82% 0,100% 5%,100% 100%,0 100%,5% 82%,0 60%)}
+.rk-collage-kuwait .souq{--x:51%;--y:-9%;--w:54%;--h:64%;--r:-8deg;--z:3;--pos:52% 37%}
+.rk-collage-kuwait .souq::before{display:none}
+.rk-collage-kuwait .souq img{clip-path:polygon(0 6%,18% 0,79% 0,100% 9%,100% 77%,85% 89%,63% 86%,42% 100%,23% 86%,7% 90%,0 64%)}
+.rk-collage-kuwait .towers{--x:0%;--y:-4%;--w:58%;--h:109%;--r:-7deg;--z:5;filter:drop-shadow(2px 3px 1px #25455c77)}
+.rk-collage-kuwait .towers::before{display:none}
+.rk-place-front .rk-collage-kuwait .towers img{object-fit:contain;object-position:50% 52%;filter:url(#rk-white-key) drop-shadow(1px 1px 0 #f8e49fc2)!important}
+.rk-collage-kuwait .dhow{--x:30%;--y:63%;--w:51%;--h:39%;--r:-5deg;--z:6}
+.rk-collage-kuwait .ink-one{top:13%;left:45%;transform:rotate(-44deg);--ink:#ffdb70}
+.rk-collage-kuwait .ink-two{top:5%;right:5%;width:8%}
+.rk-collage-singapore .mbs{overflow:hidden;clip-path:polygon(0 0,76% 0,100% 17%,94% 39%,99% 50%,88% 73%,100% 100%,0 100%)}
+.rk-place-front .rk-collage-singapore .mbs img{transform:scale(1.48)!important;transform-origin:50% 86%;clip-path:none}
+.rk-collage-dubai .dragon{--x:54%;--y:20%;--w:44%;--h:64%;--r:-6deg;--pos:86% 54%}
+.rk-collage-scene .rk-collage-ink{filter:none;border:0;border-radius:0;transform:none;clip-path:none;background:none;display:none}
+.rk-collage-scene .rk-collage-ink::after{content:none}
+.rk-collage-india .mural{--x:-4%;--y:-10%;--w:45%;--h:109%;--r:-6deg;--z:1;--pos:52% 55%}
+.rk-collage-india .architecture{--x:35%;--y:-12%;--w:31%;--h:75%;--r:8deg;--z:2;--pos:50% 29%}
+.rk-collage-india .chai{--x:55%;--y:0%;--w:46%;--h:104%;--r:3deg;--z:3;--pos:50% 49%}
+.rk-collage-india .chai img{clip-path:polygon(3% 0,100% 0,100% 100%,1% 100%,4% 81%,0 64%,4% 43%,0 20%)}
+.rk-collage-india .friends{--x:3%;--y:50%;--w:58%;--h:49%;--r:-3deg;--z:6}
+.rk-collage-india .friends::before{inset:-4px;background:#ffdb76}
+.rk-collage-india .friends img{object-fit:contain;background:#fff}
+.rk-collage-india .ink-one{
+ display:block;left:47%;top:9%;width:9%;height:auto;aspect-ratio:1.06;
+ background:#ffcad0;transform:rotate(-17deg);
+ clip-path:polygon(50% 19%,38% 7%,24% 2%,11% 7%,3% 19%,1% 34%,8% 49%,21% 63%,50% 94%,77% 63%,92% 47%,99% 32%,96% 18%,87% 8%,73% 3%,60% 8%);
+ filter:drop-shadow(1px 1px 0 #8d3545);z-index:7;
+}
+.rk-collage-india .ink-two{display:none}
+.rk-collage-singapore .mbs{--x:0%;--y:3%;--w:48%;--h:66%;--r:-4deg;--z:3;overflow:hidden;clip-path:polygon(0 0,98% 1%,100% 16%,97% 55%,100% 80%,91% 100%,6% 98%,0 83%)}
+.rk-place-front .rk-collage-singapore .mbs img{
+ width:100%;height:100%;object-fit:cover;object-position:50% 95%;
+ transform:none!important;clip-path:none
+}
+.rk-collage-singapore .street{--x:21%;--y:-12%;--w:80%;--h:46%;--r:3deg;--z:1}
+.rk-collage-singapore .studio{--x:39%;--y:23%;--w:34%;--h:78%;--r:7deg;--z:4;--pos:54% 52%}
+.rk-collage-singapore .studio::before{inset:-4px;background:#f8dc89;clip-path:ellipse(47% 47% at 50% 50%)}
+.rk-collage-singapore .sketch{--x:1%;--y:69%;--w:40%;--h:39%;--r:-8deg;--z:5}
+.rk-collage-singapore .exhibition{--x:68%;--y:12%;--w:36%;--h:92%;--r:-5deg;--z:5;--pos:48% 100%}
+.rk-collage-singapore .ink-one{
+ display:block;left:62%;top:7%;width:12%;height:auto;aspect-ratio:1;
+ background:radial-gradient(circle at 50% 50%,#ffe8ad 0 11%,transparent 12%),
+ radial-gradient(ellipse at 50% 22%,#fd86a9 0 21%,transparent 22%),
+ radial-gradient(ellipse at 76% 42%,#fd86a9 0 21%,transparent 22%),
+ radial-gradient(ellipse at 66% 73%,#fd86a9 0 21%,transparent 22%),
+ radial-gradient(ellipse at 34% 73%,#fd86a9 0 21%,transparent 22%),
+ radial-gradient(ellipse at 24% 42%,#fd86a9 0 21%,transparent 22%);
+ transform:rotate(-12deg);z-index:7;
+}
+.rk-collage-singapore .ink-two{display:none}
+.rk-collage-dubai{background:#192b47 url("images/places/collage/paper.webp") 15% 65%/cover}
+.rk-collage-dubai::before{background:linear-gradient(125deg,#142f57ed 0%,#284c89de 40%,#784661e6 100%);mix-blend-mode:multiply}
+.rk-collage-dubai::after{
+ left:0%;top:26%;width:46%;height:79%;aspect-ratio:auto;border-radius:0;
+ background:#e6a250;opacity:.91;z-index:1;
+ clip-path:polygon(0 12%,83% 0,100% 18%,89% 48%,100% 76%,80% 100%,0 100%);
+}
+.rk-collage-dubai .old-town{--x:-3%;--y:33%;--w:34%;--h:71%;--r:-4deg;--z:3;--pos:50% 60%}
+.rk-collage-dubai .old-town img{clip-path:polygon(0 9%,12% 3%,25% 8%,31% 0,49% 9%,66% 4%,82% 13%,99% 6%,100% 100%,0 100%)}
+.rk-collage-dubai .burj{--x:18%;--y:-6%;--w:36%;--h:111%;--r:-2deg;--z:2;--pos:50% 54%}
+.rk-collage-dubai .burj img{clip-path:polygon(3% 2%,89% 0,94% 11%,100% 25%,93% 57%,98% 78%,88% 100%,2% 100%,0 76%,5% 53%,0 28%)}
+.rk-collage-dubai .dragon{--x:40%;--y:2%;--w:59%;--h:77%;--r:2deg;--z:4;--pos:74% 50%}
+.rk-collage-dubai .dragon::before{display:none}
+.rk-collage-dubai .dragon img{
+ object-fit:cover;
+ clip-path:polygon(15% 20%,24% 13%,50% 9%,66% 2%,79% 8%,92% 15%,99% 27%,100% 45%,96% 59%,100% 70%,90% 86%,76% 96%,59% 98%,42% 88%,20% 91%,7% 78%,2% 57%,6% 42%);
+}
+.rk-collage-dubai .museum{--x:28%;--y:55%;--w:59%;--h:42%;--r:-8deg;--z:6}
+.rk-collage-dubai .ink-one{
+ display:block;left:48%;top:7%;width:12%;height:auto;aspect-ratio:1;
+ background:#ffe4a3;filter:drop-shadow(0 1px 1px #9e6c31);
+ clip-path:polygon(50% 0,57% 39%,89% 14%,66% 43%,100% 50%,66% 58%,88% 87%,57% 66%,50% 100%,43% 66%,12% 88%,34% 57%,0 50%,34% 43%,12% 12%,43% 34%);z-index:7;transform:rotate(9deg)
+}
+.rk-collage-dubai .ink-two{display:none}
+.rk-collage-kuwait{background:#317e9c url("images/places/collage/paper.webp") 35% 71%/cover}
+.rk-collage-kuwait::before{background:linear-gradient(126deg,#469bbad9 0%,#69a5a0bc 45%,#c5aa6fc2 100%);mix-blend-mode:multiply}
+.rk-collage-kuwait::after{
+ left:0;top:0;width:47%;height:100%;aspect-ratio:auto;
+ background:#f0c66c;opacity:.82;border-radius:0;
+ clip-path:polygon(0 0,23% 0,62% 30%,90% 0,100% 0,70% 53%,100% 100%,76% 100%,54% 65%,0 100%);
+}
+.rk-collage-kuwait .towers{--x:0%;--y:-4%;--w:57%;--h:109%;--r:-7deg;--z:5}
+.rk-collage-kuwait .souq{--x:56%;--y:-6%;--w:46%;--h:49%;--r:5deg;--z:2;--pos:50% 35%}
+.rk-collage-kuwait .souq img{clip-path:polygon(0 0,100% 0,100% 81%,85% 83%,76% 93%,59% 88%,39% 100%,15% 90%,0 69%)}
+.rk-collage-kuwait .marina{
+ --x:47%;--y:21%;--w:50%;--h:64%;--r:-7deg;--z:4;--pos:49% 62%;
+ --eagle:polygon(1% 83%,6% 55%,12% 28%,29% 7%,49% 3%,63% 8%,79% 18%,87% 32%,96% 42%,100% 57%,91% 63%,83% 50%,70% 51%,59% 60%,54% 74%,72% 91%,58% 100%,15% 100%)
+}
+.rk-collage-kuwait .marina::before{display:block;inset:-5px;background:#f6dc91;clip-path:var(--eagle)}
+.rk-collage-kuwait .marina img{clip-path:var(--eagle)}
+.rk-collage-kuwait .dhow{--x:28%;--y:71%;--w:52%;--h:31%;--r:-5deg;--z:6}
+.rk-collage-kuwait .ink-one,.rk-collage-kuwait .ink-two{display:none}
+.rk-collage-dubai{
+ background:#b78153 url("images/places/collage/paper.webp") center/cover;
+}
+.rk-collage-dubai::before,.rk-collage-dubai::after{display:none}
+.rk-collage-dubai .old-town{
+ --x:-4%;--y:-6%;--w:44%;--h:112%;--r:-4deg;--z:1;--pos:51% 56%;
+}
+.rk-collage-dubai .old-town img{
+ clip-path:polygon(0 0,96% 0,100% 22%,95% 43%,100% 70%,96% 100%,0 100%);
+}
+.rk-collage-dubai .burj{
+ --x:32%;--y:-5%;--w:30%;--h:110%;--r:4deg;--z:2;--pos:50% 57%;
+}
+.rk-collage-dubai .burj img{
+ clip-path:polygon(0 0,100% 0,97% 25%,100% 52%,95% 80%,100% 100%,0 100%,4% 78%,0 54%,4% 28%);
+}
+.rk-collage-dubai .dragon{
+ --x:53%;--y:-4%;--w:51%;--h:109%;--r:-3deg;--z:3;--pos:89% 54%;
+}
+.rk-collage-dubai .dragon img{
+ clip-path:polygon(3% 0,100% 0,100% 100%,0 100%,4% 80%,0 62%,5% 44%,1% 24%);
+}
+.rk-collage-dubai .museum{
+ --x:1%;--y:57%;--w:61%;--h:43%;--r:-5deg;--z:5;
+ filter:drop-shadow(0 1px 0 #fff4d8) drop-shadow(1px 1px 0 #fff4d8) drop-shadow(-1px -1px 0 #fff4d8) drop-shadow(1px 3px 2px #15131c88);
+}
+.rk-collage-dubai .ink-one,.rk-collage-dubai .ink-two{display:none}
+.rk-collage-kuwait{
+ background:#896e45 url("images/places/collage/paper.webp") center/cover;
+}
+.rk-collage-kuwait::before,.rk-collage-kuwait::after{display:none}
+.rk-collage-kuwait .souq{
+ --x:-3%;--y:-6%;--w:107%;--h:112%;--r:2deg;--z:1;--pos:52% 46%;
+}
+.rk-collage-kuwait .souq img{clip-path:none;filter:brightness(.86) saturate(.88)!important}
+.rk-collage-kuwait .towers{
+ --x:-1%;--y:-5%;--w:53%;--h:111%;--r:-4deg;--z:3;
+ filter:drop-shadow(2px 3px 1px #162c39aa);
+}
+.rk-collage-kuwait .marina{
+ --x:48%;--y:1%;--w:50%;--h:95%;--r:0deg;--z:4;--pos:50% 55%;
+ --eagle:polygon(0% 62%,5% 57%,12% 46%,20% 34%,26% 22%,30% 10%,34% 5%,42% 0%,59% 0%,69% 3%,78% 7%,81% 5%,85% 6%,81% 8%,88% 8%,92% 11%,96% 17%,98% 21%,97% 25%,94% 30%,89% 33%,85% 28%,84% 31%,87% 36%,86% 37%,83% 35%,78% 33%,75% 33%,70% 35%,65% 40%,62% 44%,61% 46%,64% 46%,68% 45%,67% 48%,69% 50%,73% 48%,76% 45%,79% 48%,82% 48%,81% 54%,83% 61%,85% 70%,85% 73%,88% 77%,92% 78%,92% 83%,94% 86%,98% 87%,97% 93%,100% 100%,61% 100%,59% 96%,56% 92%,54% 89%,54% 83%,55% 77%,53% 73%,48% 69%);
+ filter:drop-shadow(1px 3px 3px #10161eb8);
+}
+.rk-collage-kuwait .marina::before{
+ inset:-5px;display:block;background:#f6e7c8;clip-path:var(--eagle);
+}
+.rk-collage-kuwait .marina img{
+ clip-path:var(--eagle);object-fit:cover;object-position:55% 50%;
+}
+.rk-collage-kuwait .dhow{
+ --x:2%;--y:65%;--w:56%;--h:36%;--r:-5deg;--z:5;
+}
+.rk-collage-kuwait .ink-one,.rk-collage-kuwait .ink-two{display:none}
+.rk-collage-dubai .burj{
+ overflow:hidden;
+ clip-path:polygon(0 0,100% 0,97% 25%,100% 52%,95% 80%,100% 100%,0 100%,4% 78%,0 54%,4% 28%);
+}
+.rk-place-front .rk-collage-dubai .burj img{
+ transform:scale(1.28)!important;transform-origin:52% 60%;clip-path:none;
+}
+.rk-collage-dubai .dragon{--x:51%;--w:50.5%;--r:-1.5deg;--pos:100% 54%}
+.rk-collage-dubai .museum{--y:44%;--h:56%}
+
+/* Mobile homepage fixes only: do not change the welcome scene or artworks.html. */
+#art .art-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+#art .art-grid > .rk-art-mobile-only {display:none!important}
+#art .art-tile {aspect-ratio:4/5;overflow:hidden;min-width:0}
+#art .art-tile img {display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){
+ #greatest-investment.investment-interlude {
+   min-height:0!important;
+   height:auto!important;
+   padding:clamp(48px,12vw,78px) 5vw!important;
+   box-sizing:border-box;
+ }
+ #greatest-investment .investment-message {
+   width:100%;
+   max-width:none;
+   padding-right:29px;
+   box-sizing:border-box;
+ }
+ #greatest-investment .investment-copy {
+   width:100%;margin:0;
+   font-size:clamp(20px,7.35vw,42px);
+   letter-spacing:-.06em;
+   line-height:1.08;
+   text-wrap:nowrap;
+ }
+ #greatest-investment .investment-copy > span {display:block;white-space:nowrap}
+ #greatest-investment .wink-emoticon {left:auto;right:0;top:auto;bottom:0;width:27px;height:27px}
+ #art .art-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ #art .art-grid > .rk-art-mobile-only {display:grid!important}
+}
+@media(max-width:350px){
+ #greatest-investment .investment-copy{font-size:6.9vw}
+ #greatest-investment .investment-message{padding-right:24px}
+ #greatest-investment .wink-emoticon{width:23px;height:23px}
+}
