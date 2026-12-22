@@ -388,3 +388,112 @@
  .rk-collage-dubai-v9 .dubai-v9-museum{--x:23%;--y:55%;width:51%;height:35%}
  .rk-collage-dubai-v9 .dubai-v9-heritage,.dubai-v9-old{--x:34%}
 }
+/* Mobile career and Places layout */
+@media (max-width: 760px) {
+
+  #career {
+    padding-left: 5vw;
+    padding-right: 2vw;
+  }
+
+  #career .career-inner {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  #career .career-chart {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-left: 29px;
+    padding-right: 0;
+  }
+
+  #career .career-plot {
+    width: 100%;
+    min-width: 0;
+  }
+
+  #career .career-years {
+    left: 29px;
+    right: 0;
+  }
+
+  /* Places heading and horizontal swipe */
+  #places.rk-places {
+    padding-inline: 5vw;
+    min-width: 0;
+  }
+
+  #places .rk-places-inner {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  #places h2 {
+    width: 100%;
+    max-width: 100%;
+    text-align: left;
+    margin-inline: 0;
+    text-wrap: balance;
+  }
+
+  #places .rk-places-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding-block: 4px 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #666 transparent;
+  }
+
+  #places .rk-places-grid::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  #places .rk-places-grid::-webkit-scrollbar-thumb {
+    background: #666;
+    border-radius: 8px;
+  }
+
+  #places .rk-place-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: clamp(270px, 70vw, 330px);
+    min-height: 0;
+    aspect-ratio: auto;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    touch-action: manipulation;
+  }
+
+  #places .rk-place-card:focus-visible {
+    outline-offset: -3px;
+  }
+
+  #places .rk-place-back {
+    padding: 18px;
+    gap: 10px;
+  }
+
+  #places .rk-place-description {
+    font-size: clamp(15px, 4vw, 17px);
+    line-height: 1.4;
+  }
+}
