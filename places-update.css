@@ -497,3 +497,29 @@
     line-height: 1.4;
   }
 }
+@media (max-width: 760px) {
+  #places .rk-places-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  #places .rk-place-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 235px;
+    aspect-ratio: 1.65;
+    scroll-snap-align: none;
+  }
+
+  #places .rk-place-card:nth-child(2) {
+    min-height: 285px;
+  }
+}
