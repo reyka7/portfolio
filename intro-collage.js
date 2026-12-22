@@ -43,3 +43,21 @@
     if (!active() && tapped) reveal(false);
   }).observe(pin, { attributes: true, attributeFilter: ['class'] });
 })();
+/* Wave once on page arrival */
+(() => {
+  const hand = document.querySelector('.hello-text .wave');
+
+  if (hand && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hand.animate([
+      { transform: 'rotate(0deg)', offset: 0 },
+      { transform: 'rotate(17deg)', offset: 0.44 },
+      { transform: 'rotate(7deg)', offset: 0.7 },
+      { transform: 'rotate(0deg)', offset: 1 }
+    ], {
+      duration: 580,
+      delay: 350,
+      easing: 'ease-in-out',
+      iterations: 1
+    });
+  }
+})();
