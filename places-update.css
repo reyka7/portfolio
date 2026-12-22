@@ -523,3 +523,20 @@
     min-height: 285px;
   }
 }
+/* Remove chevrons if previously added */
+#greatest-investment::before,
+#greatest-investment::after {
+  display: none !important;
+}
+
+/* Full-screen investment section on mobile */
+@media (max-width: 760px) {
+  #greatest-investment.investment-interlude {
+    min-height: calc(100svh - var(--nav, 60px)) !important;
+    height: auto !important;
+    padding: 60px 5vw !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
