@@ -540,3 +540,142 @@
     justify-content: center;
   }
 }
+/* Greatest investment — smooth text reveal */
+
+#greatest-investment .investment-message {
+  padding-right: 0 !important;
+}
+
+#greatest-investment .investment-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+#greatest-investment .investment-last-word {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Same reveal effect as the bio */
+
+#greatest-investment .has-investment-reveal .investment-word {
+  opacity: 0;
+  transform: translateY(5px);
+  filter: blur(5px);
+}
+
+#greatest-investment .investment-reading .investment-word {
+  animation: investment-word-read .43s
+    cubic-bezier(.22,.66,.32,1)
+    var(--word-delay) both;
+}
+
+@keyframes investment-word-read {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Sparkles */
+
+#greatest-investment .investment-spark {
+  position: absolute;
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  top: var(--top);
+  left: var(--left);
+  background: var(--colour);
+  opacity: 0;
+  pointer-events: none;
+  clip-path: polygon(
+    50% 0, 62% 37%, 100% 50%, 62% 62%,
+    50% 100%, 38% 62%, 0 50%, 38% 38%
+  );
+}
+
+#greatest-investment .spark-1 {
+  --left: 5%;
+  --top: -19%;
+  --size: .31em;
+  --colour: #fff2be;
+  --delay: 550ms;
+  --x: -.28em;
+  --y: -.38em;
+}
+
+#greatest-investment .spark-2 {
+  --left: 72%;
+  --top: -24%;
+  --size: .48em;
+  --colour: #e6d4ff;
+  --delay: 560ms;
+  --x: .12em;
+  --y: -.48em;
+}
+
+#greatest-investment .spark-3 {
+  --left: 99%;
+  --top: 15%;
+  --size: .31em;
+  --colour: #fff6cf;
+  --delay: 650ms;
+  --x: .35em;
+  --y: -.17em;
+}
+
+#greatest-investment .spark-4 {
+  --left: 91%;
+  --top: 79%;
+  --size: .24em;
+  --colour: #b7ddff;
+  --delay: 690ms;
+  --x: .27em;
+  --y: .2em;
+}
+
+#greatest-investment .investment-reading .investment-spark {
+  animation: investment-sparkle .85s
+    cubic-bezier(.18,.7,.24,1)
+    var(--delay) both;
+}
+
+@keyframes investment-sparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-18deg);
+  }
+  32% {
+    opacity: 1;
+    transform: translate(-.09em,-.16em) scale(1.12);
+  }
+  66% {
+    opacity: .86;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x),var(--y))
+      scale(.3) rotate(20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #greatest-investment .investment-word {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+
+  #greatest-investment .investment-spark {
+    display: none;
+  }
+}
