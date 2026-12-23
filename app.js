@@ -295,16 +295,26 @@ if(!reduced&&matchMedia('(hover: hover) and (pointer: fine)').matches){
   }
 }
 // A one-time punchline reveal. The glint finishes at opacity zero and never loops.
-const investmentMessage=$('.investment-message');
-if(investmentMessage&&!reduced&&'IntersectionObserver' in window){
-  investmentMessage.classList.add('has-wink-reveal');
-  const winkObserver=new IntersectionObserver(entries=>{
-    if(entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.82)){
-      investmentMessage.classList.add('is-punchline');
-      winkObserver.disconnect();
+// Smooth investment reveal, once on scroll
+
+const investmentMessage =
+  document.querySelector('#greatest-investment .investment-message');
+
+if (
+  investmentMessage &&
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+  'IntersectionObserver' in window
+) {
+  investmentMessage.classList.add('has-investment-reveal');
+
+  const investmentObserver = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      investmentMessage.classList.add('investment-reading');
+      investmentObserver.disconnect();
     }
-  },{rootMargin:"-8% 0px -17% 0px",threshold:.82});
-  winkObserver.observe(investmentMessage);
+  }, { threshold: 0.45 });
+
+  investmentObserver.observe(investmentMessage);
 }
 const revealObserver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObserver.unobserve(e.target)}}),{threshold:.08});
 $$('.reveal').forEach(e=>revealObserver.observe(e));
