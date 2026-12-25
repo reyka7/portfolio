@@ -422,8 +422,9 @@ html:not(.js) .portfolio-panel{position:relative;top:auto;transform:none;opacity
   }
 }
 .contact-section h2 {
-  font-size: clamp(32px, 4.5vw, 56px);
-  letter-spacing: -0.045em;
+  font-size: clamp(24px, 2.5vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
 }
 .contact-section {
   min-height: 0;
