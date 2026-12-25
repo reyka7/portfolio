@@ -422,11 +422,17 @@ html:not(.js) .portfolio-panel{position:relative;top:auto;transform:none;opacity
   }
 }
 .contact-section h2 {
-  font-size: clamp(24px, 2.5vw, 30px);
+  font-size: 30px;
   font-weight: 500;
   letter-spacing: -0.025em;
+  white-space: nowrap;
 }
-.contact-section {
-  min-height: 0;
-  padding: 90px 6vw;
+
+.contact-inner {
+  max-width: 100%;
+}
+
+.contact-links {
+  width: max-content;
+  max-width: 100%;
 }
