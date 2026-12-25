@@ -116,7 +116,7 @@
 
 /* ReReach: the original four isometric illustrations follow one rising diagonal. */
 .rereach-case{--rr-red:#b83235;--rr-tint:#f9eeee}
-.rereach-case .case-heading h1 span{color:var(--rr-red)}
+.rereach-case .case-heading h1 span{color:inherit}
 .rr-hero-image{width:100%;aspect-ratio:1.62;overflow:hidden;background:#f4f2ee}
 .rr-hero-image img{width:100%;height:100%;object-fit:cover;display:block}
 .rr-field figure a{aspect-ratio:4/3}
