@@ -163,7 +163,7 @@ if(rrLinear && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced
       page: 'sustainability.html',
       name: 'Sustainable innovation design',
       location: 'Singapore',
-      image: 'circular/iridescent-cutlery.webp'
+      image: 'circular/sustainability-cover.jpg'
     }
   ];
 
