@@ -67,7 +67,7 @@ body.resume-page {
 .resume-main .resume-education-entry h3 {
   color: #fff !important;
   font-size: clamp(17px, 1.6vw, 20px);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
   letter-spacing: -.015em;
 }
@@ -104,7 +104,7 @@ body.resume-page {
 }
 .resume-main .resume-role strong {
   color: #fff !important;
-  font-weight: 700;
+  font-weight: 500;
 }
 .resume-logo {
   position: relative;
@@ -204,4 +204,15 @@ body.resume-page {
 @media (prefers-reduced-motion: reduce) {
   .resume-logo, .resume-toggle { transition: none; }
   .resume-description:not([hidden]) { animation: none; }
+}
+/* Consistent resume typography */
+.resume-main .resume-section > h2,
+.resume-main .resume-meta {
+  font-size: 16px;
+}
+
+.resume-main .resume-education-entry h3,
+.resume-main .resume-role,
+.resume-main .resume-role strong {
+  font-size: 17px;
 }
