@@ -216,3 +216,86 @@ body.resume-page {
 .resume-main .resume-role strong {
   font-size: 17px;
 }
+/* Compact single-row mobile navigation */
+
+.nav .nav-mobile-label {
+  display: none;
+}
+
+@media (max-width: 620px) {
+
+  :root {
+    --nav: 60px;
+  }
+
+  .nav:has(.nav-actions) {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3vw;
+    gap: 8px;
+  }
+
+  .nav:has(.nav-actions) > .brand {
+    font-size: 23px;
+    flex-shrink: 0;
+  }
+
+  .nav:has(.nav-actions) > nav {
+    display: flex;
+    justify-content: center;
+    gap: clamp(8px, 2.5vw, 13px);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .nav .nav-actions {
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .nav .nav-actions .contact-link {
+    font-size: 12px;
+    padding: 8px;
+    white-space: nowrap;
+  }
+
+  .nav .nav-actions .resume-link {
+    border: none;
+    padding: 8px 0;
+  }
+
+  .nav .resume-link[aria-current="page"] {
+    background: transparent;
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  .nav .nav-desktop-label {
+    display: none;
+  }
+
+  .nav .nav-mobile-label {
+    display: inline;
+  }
+}
+
+@media (max-width: 350px) {
+  .nav:has(.nav-actions) > .brand {
+    font-size: 20px;
+  }
+
+  .nav:has(.nav-actions) > nav {
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .nav .nav-actions {
+    gap: 6px;
+  }
+
+  .nav .nav-actions .contact-link {
+    font-size: 11px;
+  }
+}
