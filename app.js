@@ -38,13 +38,7 @@ coins.forEach(coin=>{
     wing.innerHTML='<span class="welcome-feathers">'+ '<i class="welcome-feather"></i>'.repeat(4)+'</span>';
     coin.insertBefore(wing,body);
   }
-  for(let z=-6;z<=6;z++){
-    const disk=document.createElement('div');disk.className='coin-layer';disk.style.transform='translateZ('+z+'px)';body.append(disk)
-  }
-  for(const back of [false,true]){
-    const face=document.createElement('div');face.className='coin-face';face.style.transform=back?'translateZ(-7px) rotateY(180deg)':'translateZ(7px)';
-    const sign=document.createElement('span');sign.className='coin-symbol';sign.textContent='$';face.append(sign);body.append(face)
-  }
+  const image=document.createElement('img');image.src='images/intro/cash-bundle.webp';image.alt='';image.className='cash-bundle';body.append(image);
 });
 function bounce(t){let n=7.5625,d=2.75;if(t<1/d)return n*t*t;if(t<2/d)return n*(t-=1.5/d)*t+.75;if(t<2.5/d)return n*(t-=2.25/d)*t+.9375;return n*(t-=2.625/d)*t+.984375}
 // Scatter is picked once per visit, so reversing the scroll retraces the same
@@ -162,10 +156,9 @@ function updateHero(scrollProgress){
       x=mix(x,edge,.35*flight+.65*lift);
       y-=(targetY+size*.95)*lift+Math.sin(flight*Math.PI)*size*.65+flutter*size*.09*smooth(0,.2,flight)*(1-flight);
     }
-    const spin=(1-t)*q.spin,straight=smooth(q.fly-.008,q.fly+.032,p);
     coin.style.opacity=String(smooth(q.start,q.start+.018,p)*(1-smooth(.83,1,flight)));
-    coin.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) rotateZ('+(q.rz+Math.sin(t*Math.PI)*20+flight*q.direction*12).toFixed(1)+'deg) scale('+mix(1,.63,flight)+')';
-    $('.coin-body',coin).style.transform='rotateX('+mix(q.rx+spin*.45,12,straight).toFixed(1)+'deg) rotateY('+mix(q.ry+spin,0,straight).toFixed(1)+'deg)';
+    coin.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) rotateZ('+(q.rz+(1-t)*(-25+10*i)+Math.sin(t*Math.PI)*18+Math.sin(flight*Math.PI/2)*q.direction*22).toFixed(1)+'deg) scale('+mix(1,.63,flight)+')';
+    $('.coin-body',coin).style.transform='rotateX('+(Math.sin(t*Math.PI*2)*18*(1-t)+Math.sin(flight*Math.PI)*5).toFixed(1)+'deg) rotateY('+(Math.sin(t*Math.PI)*q.ry*.65+Math.sin(flight*Math.PI)*6).toFixed(1)+'deg)';
     $$('.welcome-coin-wing',coin).forEach((el,j)=>{
       el.style.opacity=String(wing);
       el.style.transform='scale('+wing+') rotate('+((j===0?1:-1)*(flutter*24-7))+'deg)';
